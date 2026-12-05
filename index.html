@@ -4,42 +4,51 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sistema de Gestión - SALMÓN</title>
+    <title>SALMÓN | Sushi & Japanese Cuisine</title>
     <link rel="stylesheet" href="css/main.css" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link
-        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet">
+    <link rel="stylesheet" href="css/pages/login.css" />
 </head>
+
 <body>
-    
 
     <div class="login-page">
 
-        <div class="login-bg">
-            <div class="login-bg-grid"></div>
-            <div class="login-bg-orb"></div>
-            <div class="login-bg-orb"></div>
+        <!-- Ilustraciones decorativas integradas (Estilo Imagen 2: Koi, Sakura y Olas) -->
+        <div class="login-bg" aria-hidden="true">
+            <!-- Flor de Sakura superior izquierda -->
+            <svg class="illust-sakura" viewBox="0 0 120 120" fill="none">
+                <path d="M60 10 C70 30, 90 30, 80 50 C100 50, 100 70, 80 70 C90 90, 70 100, 60 80 C50 100, 30 90, 40 70 C20 70, 20 50, 40 50 C30 30, 50 30, 60 10 Z" fill="#C2362C" opacity="0.18"/>
+                <circle cx="60" cy="60" r="8" fill="#B5945B" opacity="0.45"/>
+            </svg>
+
+            <!-- Pez Koi estilizado inferior derecha -->
+            <svg class="illust-koi" viewBox="0 0 240 160" fill="none">
+                <path d="M30 95 C75 40, 145 45, 195 85 C155 120, 85 125, 30 95 Z" stroke="#B5945B" stroke-width="2.5" fill="rgba(181,148,91,0.12)"/>
+                <path d="M195 85 L230 60 L220 85 L232 110 Z" stroke="#B5945B" stroke-width="2" fill="rgba(181,148,91,0.18)"/>
+                <path d="M95 62 C110 42, 130 42, 140 64" stroke="#C2362C" stroke-width="2" opacity="0.5"/>
+                <circle cx="62" cy="86" r="4" fill="#232323" opacity="0.45"/>
+                <path d="M85 80 Q95 90 85 100 M110 76 Q122 90 110 104 M135 78 Q146 90 135 102" stroke="#B5945B" stroke-width="1.8" opacity="0.6"/>
+            </svg>
         </div>
 
+        <!-- Tarjeta de Login perfectamente centrada -->
         <div class="login-box">
 
+            <!-- Cinta superior negra estilo Imagen 1 -->
+            <div class="login-ribbon">••• SALMÓN SUSHI BAR •••</div>
+
             <div class="login-logo">
-                <div class="login-logo-icon">
-                    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path
-                            d="M3 11H21M3 11C3 7 6 4 12 4C18 4 21 7 21 11M3 11V17C3 19 4 20 6 20H18C20 20 21 19 21 17V11"
-                            stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                        <path d="M9 20V17C9 15.5 10 15 12 15C14 15 15 15.5 15 17V20" stroke="#fff" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
+                <div class="stamp-header">
+                    <span class="stamp-ornament">✦</span>
+                    <span class="stamp-top-text">JAPANESE CUISINE</span>
+                    <span class="stamp-ornament">✦</span>
                 </div>
                 <h1>SALMÓN</h1>
-                <p class="subtitle">ASIAN KITCHEN & SUSHI BAR • EST. 2026</p>
-                <p>Sistema de Gestión</p>
+                <div class="stamp-divider">
+                    <span></span>
+                    <p>CONTROL DE ACCESO</p>
+                    <span></span>
+                </div>
             </div>
 
             <div id="login-error" class="login-error hidden">
@@ -51,7 +60,7 @@
 
                 <div class="form-group">
                     <label class="form-label">Usuario o Correo</label>
-                    <input type="text" id="input-usuario" class="form-control" placeholder="ingrese su usuario" required
+                    <input type="text" id="input-usuario" class="form-control" placeholder="Ingrese su usuario" required
                         autofocus />
                 </div>
 
@@ -68,12 +77,13 @@
             </form>
 
             <div class="login-footer">
-                SALMÓN - 2026
+                SALMÓN TALES • EST. 2026
             </div>
 
         </div>
     </div>
 
+    <!-- SCRIPTS ORIGINALES INTACTOS -->
     <script src="js/config.js"></script>
     <script src="js/core/app.js"></script>
     <script src="js/core/sesion.guard.js"></script>
