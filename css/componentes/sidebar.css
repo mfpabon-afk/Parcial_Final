@@ -1,91 +1,81 @@
+/* ==========================================================================
+   SIDEBAR VERTICAL COMPACTO (Estructura Imagen 2 + Colores Imagen 1)
+   ========================================================================== */
+
 .sidebar {
-    width: var(--sidebar-w);
-    background: var(--bg-2);
-    border-right: 1px solid var(--border);
-    display: flex;
-    flex-direction: column;
-    position: fixed;
-    top: 0; left: 0;
-    height: 100vh;
-    z-index: 100;
-    overflow-y: auto;
-    overflow-x: hidden;
+  background-color: var(--ink-black);
+  color: var(--bg-washi);
+  border-radius: 22px;
+  padding: 1.25rem 0.65rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
 }
 
-.sidebar::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 2px;
-    background: var(--gradient-main);
+.sidebar .brand, .sidebar .logo {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: var(--bg-sky);
+  letter-spacing: 0.15em;
+  padding: 1rem 0;
+  border-top: 1px solid rgba(247, 243, 232, 0.2);
 }
 
-.sidebar-header {
-    padding: 18px 16px;
-    border-bottom: 1px solid var(--border);
-    flex-shrink: 0;
+.sidebar nav, .sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  align-items: center;
 }
 
-.sidebar-logo {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    color: var(--dorado);
-    font-size: .88rem;
-    font-weight: 700;
-    letter-spacing: .03em;
+.sidebar a, .sidebar .nav-link {
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--bg-washi);
+  text-decoration: none;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-align: center;
+  transition: all 0.2s ease;
+  position: relative;
 }
 
-.sidebar-logo svg {
-    flex-shrink: 0;
-    filter: drop-shadow(0 0 6px rgba(201,168,76,.45));
+.sidebar a:hover, .sidebar .nav-link.active {
+  background-color: var(--ink-red);
+  color: #FFFFFF;
+  box-shadow: 0 6px 16px rgba(214, 40, 28, 0.45);
+  transform: scale(1.06);
 }
 
-.sidebar-nav {
-    flex: 1;
-    padding: 10px 0;
-    overflow-y: auto;
+/* Botón inferior circular (+) como en la esquina inferior izquierda de Imagen 2 */
+.sidebar .btn-logout, .sidebar .bottom-action {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1.5px dashed var(--ink-red);
+  background-color: rgba(214, 40, 28, 0.15);
+  color: var(--ink-red);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
 }
 
-.nav-item {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 9px 16px;
-    color: var(--text-2);
-    font-size: .84rem;
-    font-weight: 500;
-    cursor: pointer;
-    border-left: 2px solid transparent;
-    transition: all var(--transition);
-    position: relative;
-    text-decoration: none;
-    margin: 1px 0;
-}
-
-.nav-item:hover {
-    background: var(--dorado-light);
-    color: var(--text);
-    border-left-color: rgba(201,168,76,.4);
-}
-
-.nav-item.active {
-    background: var(--dorado-light);
-    color: var(--dorado);
-    border-left-color: var(--dorado);
-}
-
-.nav-item.active svg {
-    filter: drop-shadow(0 0 4px rgba(201,168,76,.6));
-}
-
-.nav-item svg { flex-shrink: 0; }
-
-.sidebar-footer {
-    padding: 14px 16px;
-    border-top: 1px solid var(--border);
-    flex-shrink: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+.sidebar .btn-logout:hover {
+  background-color: var(--ink-red);
+  color: #FFFFFF;
 }
