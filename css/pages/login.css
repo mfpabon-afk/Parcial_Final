@@ -1,98 +1,207 @@
 /* ==========================================================================
-   LOGIN - CARTEL MONUMENTAL "SALMÓN SUSHI BAR"
+   LOGIN CENTRADO - ESTÉTICA PAPER & STAMP (Imagen 1) + KOI/SAKURA (Imagen 2)
    ========================================================================== */
 
-body.login-page, .login-container {
-  background-color: var(--bg-sky);
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  overflow: hidden;
-  padding: 1.5rem;
+.login-page {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background-color: #F4EFE4;
+    background-image:
+        linear-gradient(rgba(125, 148, 115, 0.16) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(125, 148, 115, 0.16) 1px, transparent 1px);
+    background-size: 28px 28px;
+    overflow-y: auto;
+    z-index: 10;
 }
 
-/* Tipografía gigante de fondo estilo "YOKU" */
-body.login-page::before {
-  content: "SAL\A MÓN";
-  white-space: pre;
-  position: fixed;
-  top: 50%;
-  left: 6%;
-  transform: translateY(-50%);
-  font-family: var(--font-display);
-  font-size: clamp(7rem, 20vw, 17rem);
-  font-weight: 800;
-  line-height: 0.82;
-  color: var(--bg-washi);
-  opacity: 0.9;
-  pointer-events: none;
-  z-index: 0;
+/* Contenedor de ilustraciones japonesas de fondo */
+.login-bg {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
 }
 
-.login-card, .login-box {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  max-width: 420px;
-  background-color: var(--bg-washi);
-  border: 2.5px solid var(--ink-black);
-  border-radius: 26px;
-  padding: 2.5rem 2rem;
-  box-shadow: 8px 8px 0px var(--ink-red);
+.illust-sakura {
+    position: absolute;
+    top: 4%;
+    left: 5%;
+    width: 220px;
+    height: 220px;
 }
 
-.login-card h1, .login-box h2 {
-  font-family: var(--font-display);
-  font-size: 2rem;
-  color: var(--ink-red);
-  text-align: center;
-  margin-bottom: 0.25rem;
+.illust-koi {
+    position: absolute;
+    bottom: 3%;
+    right: 4%;
+    width: 340px;
+    height: 230px;
 }
 
-.login-card p.subtitle {
-  text-align: center;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ink-black);
-  margin-bottom: 1.75rem;
+/* Caja de Login perfectamente centrada */
+.login-box {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 430px;
+    margin: auto;
+    background-color: #FAF7F0;
+    border: 2.5px solid #232323;
+    border-radius: 18px;
+    padding: 0 32px 32px;
+    box-shadow: 7px 7px 0px #7D9473;
+    overflow: hidden;
 }
 
-.login-card input {
-  width: 100%;
-  padding: 0.85rem 1.1rem;
-  margin-bottom: 1rem;
-  background-color: #FFFFFF;
-  border: 2px solid var(--ink-black);
-  border-radius: 14px;
-  font-family: var(--font-body);
-  font-size: 0.95rem;
+/* Cinta superior negra con borde rojo estilo Imagen 1 */
+.login-ribbon {
+    background-color: #232323;
+    color: #F4EFE4;
+    border-bottom: 3px solid #C2362C;
+    margin: 0 -32px 24px;
+    padding: 10px 16px;
+    text-align: center;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
 }
 
-.login-card input:focus {
-  outline: none;
-  border-color: var(--ink-red);
-  box-shadow: 3px 3px 0px var(--ink-red);
+.login-logo {
+    text-align: center;
+    margin-bottom: 24px;
 }
 
-.login-card button[type="submit"] {
-  width: 100%;
-  padding: 0.9rem;
-  background-color: var(--ink-red);
-  color: #FFFFFF;
-  border: 2px solid var(--ink-black);
-  border-radius: var(--radius-pill);
-  font-family: var(--font-display);
-  font-size: 1rem;
-  cursor: pointer;
-  box-shadow: 4px 4px 0px var(--ink-black);
-  transition: transform 0.15s ease;
+.stamp-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #C2362C;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    margin-bottom: 4px;
 }
 
-.login-card button[type="submit"]:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0px var(--ink-black);
+.login-logo h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 2.3rem;
+    font-weight: 800;
+    color: #C2362C;
+    margin: 0;
+    line-height: 1.05;
+}
+
+.stamp-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.stamp-divider span {
+    height: 2px;
+    flex: 1;
+    background-color: #232323;
+}
+
+.stamp-divider p {
+    margin: 0;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: #232323;
+}
+
+/* Campos del formulario */
+.login-form .form-group {
+    margin-bottom: 16px;
+}
+
+.login-form .form-label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #232323;
+    margin-bottom: 6px;
+}
+
+.login-form .form-control {
+    width: 100%;
+    padding: 11px 14px;
+    background-color: #FFFFFF;
+    border: 2px solid #232323;
+    border-radius: 10px;
+    font-size: 0.92rem;
+    color: #232323;
+    transition: all 0.18s ease;
+}
+
+.login-form .form-control:focus {
+    outline: none;
+    border-color: #C2362C;
+    box-shadow: 3px 3px 0px #7D9473;
+}
+
+/* Botón principal estilo sello rojo */
+.login-form .btn-primary {
+    width: 100%;
+    margin-top: 6px;
+    padding: 12px;
+    background-color: #C2362C;
+    color: #FAF7F0;
+    border: 2px solid #232323;
+    border-radius: 999px;
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    box-shadow: 4px 4px 0px #232323;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.login-form .btn-primary:hover {
+    background-color: #9E261E;
+    transform: translate(-1px, -1px);
+    box-shadow: 5px 5px 0px #232323;
+}
+
+.login-error {
+    background-color: rgba(194, 54, 44, 0.12);
+    border: 1.5px dashed #C2362C;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #C2362C;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.login-error.hidden {
+    display: none;
+}
+
+.login-footer {
+    text-align: center;
+    margin-top: 22px;
+    padding-top: 14px;
+    border-top: 1.5px dashed rgba(35, 35, 35, 0.3);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: #7D9473;
 }

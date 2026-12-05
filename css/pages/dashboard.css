@@ -1,6 +1,5 @@
 /* ==========================================================================
-   DASHBOARD - SALMÓN SUSHI BAR
-   Layout Bento + Estética Grabado Japonés YOKU
+   DASHBOARD - ESTRUCTURA BENTO + ESTÉTICA VINTAGE PAPER & STAMP (Imagen 1)
    ========================================================================== */
 
 .app-layout {
@@ -10,11 +9,11 @@
     max-width: 1460px;
     margin: 0 auto;
     min-height: calc(100vh - 32px);
-    background-color: var(--bg-washi, #F7F3E8);
-    border: 2.5px solid var(--ink-black, #181A1F);
-    border-radius: 28px;
+    background-color: #FAF7F0;
+    border: 2.5px solid #232323;
+    border-radius: 26px;
     padding: 18px;
-    box-shadow: 0 20px 45px rgba(24, 26, 31, 0.14);
+    box-shadow: 6px 6px 0px #7D9473;
 }
 
 .main-content {
@@ -24,7 +23,7 @@
 }
 
 /* ==========================================================================
-   SECCIÓN SUPERIOR BENTO (Hero Izquierda + Lista Apilada Derecha)
+   SECCIÓN SUPERIOR BENTO (Hero con Ilustración Koi + Lista Apilada Derecha)
    ========================================================================== */
 .bento-top-section {
     display: grid;
@@ -34,9 +33,14 @@
 }
 
 .hero-salmon {
-    background-color: var(--bg-sky, #97B8E8);
-    border: 2px solid var(--ink-black, #181A1F);
-    border-radius: 22px;
+    background-color: #7D9473;
+    /* Patrón sutil de olas japonesas Seigaiha (Imagen 2) */
+    background-image:
+        radial-gradient(circle at 100% 150%, #7D9473 24%, rgba(250,247,240,0.14) 25%, rgba(250,247,240,0.14) 28%, #7D9473 29%, #7D9473 36%, rgba(250,247,240,0.14) 36%, rgba(250,247,240,0.14) 40%, transparent 40%, transparent),
+        radial-gradient(circle at 0 150%, #7D9473 24%, rgba(250,247,240,0.14) 25%, rgba(250,247,240,0.14) 28%, #7D9473 29%, #7D9473 36%, rgba(250,247,240,0.14) 36%, rgba(250,247,240,0.14) 40%, transparent 40%, transparent);
+    background-size: 48px 24px;
+    border: 2px solid #232323;
+    border-radius: 20px;
     padding: 2rem;
     position: relative;
     overflow: hidden;
@@ -44,21 +48,21 @@
     flex-direction: column;
     justify-content: space-between;
     min-height: 235px;
-    box-shadow: 5px 5px 0px var(--ink-black, #181A1F);
+    box-shadow: 5px 5px 0px #232323;
 }
 
-/* Tipografía monumental de fondo estilo cartel YOKU */
+/* Ilustración SVG de Pez Koi integrada en la esquina derecha del Hero (Imagen 2) */
 .hero-salmon::after {
-    content: "SALMÓN";
+    content: "";
     position: absolute;
-    right: -8px;
-    bottom: -22px;
-    font-family: 'Syne', sans-serif;
-    font-size: 6.2rem;
-    font-weight: 800;
-    color: var(--bg-washi, #F7F3E8);
-    opacity: 0.9;
-    line-height: 0.85;
+    right: 14px;
+    bottom: -10px;
+    width: 230px;
+    height: 170px;
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 160' fill='none'%3E%3Cpath d='M30 95 C75 40, 145 45, 195 85 C155 120, 85 125, 30 95 Z' stroke='%23FAF7F0' stroke-width='3' fill='rgba(250,247,240,0.18)'/%3E%3Cpath d='M195 85 L230 60 L220 85 L232 110 Z' stroke='%23FAF7F0' stroke-width='2.5' fill='rgba(250,247,240,0.25)'/%3E%3Ccircle cx='62' cy='86' r='4.5' fill='%23232323'/%3E%3Cpath d='M85 80 Q95 90 85 100 M110 76 Q122 90 110 104 M135 78 Q146 90 135 102' stroke='%23FAF7F0' stroke-width='2'/%3E%3C/svg%3E");
+    opacity: 0.85;
     pointer-events: none;
     z-index: 0;
 }
@@ -66,35 +70,35 @@
 .hero-salmon .stamp-pill {
     display: inline-block;
     width: fit-content;
-    border: 1.5px solid var(--ink-red, #D6281C);
-    color: var(--ink-red, #D6281C);
-    background-color: var(--bg-washi, #F7F3E8);
+    border: 1.5px solid #232323;
+    color: #FAF7F0;
+    background-color: #C2362C;
     padding: 0.35rem 1rem;
     border-radius: 999px;
     font-size: 0.72rem;
     font-weight: 700;
     letter-spacing: 0.08em;
-    transform: rotate(-2deg);
     position: relative;
     z-index: 1;
 }
 
 .hero-salmon h2 {
-    font-family: 'Syne', sans-serif;
-    font-size: 2.35rem;
+    font-family: 'Cinzel', serif;
+    font-size: 2.25rem;
     font-weight: 800;
-    color: var(--ink-red, #D6281C);
+    color: #FAF7F0;
+    text-shadow: 2px 2px 0px #232323;
     margin: 0.75rem 0 0.4rem;
-    line-height: 1;
+    line-height: 1.05;
     position: relative;
     z-index: 1;
 }
 
 .hero-salmon p {
-    max-width: 430px;
+    max-width: 420px;
     font-size: 0.92rem;
     line-height: 1.45;
-    color: var(--ink-black, #181A1F);
+    color: #FAF7F0;
     margin: 0 0 1.25rem;
     position: relative;
     z-index: 1;
@@ -112,33 +116,33 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    border: 1.5px solid var(--ink-red, #D6281C);
-    background-color: var(--bg-washi, #F7F3E8);
-    color: var(--ink-red, #D6281C);
-    border-radius: 50%;
+    border: 2px solid #232323;
+    background-color: #FAF7F0;
+    color: #C2362C;
+    border-radius: 999px;
     padding: 0.5rem 1.4rem;
-    font-weight: 700;
+    font-weight: 800;
     font-size: 0.78rem;
     text-transform: uppercase;
     text-decoration: none;
-    transform: rotate(-5deg);
+    box-shadow: 3px 3px 0px #232323;
     transition: all 0.2s ease;
 }
 
 .salmon-oval-stamp:hover {
-    background-color: var(--ink-red, #D6281C);
-    color: #FFFFFF;
-    transform: rotate(0deg) scale(1.04);
+    background-color: #C2362C;
+    color: #FAF7F0;
+    transform: translate(-1px, -1px);
 }
 
 .hero-kanji {
     font-size: 0.75rem;
     font-weight: 700;
-    color: var(--ink-red, #D6281C);
+    color: #FAF7F0;
     letter-spacing: 0.12em;
 }
 
-/* Columna derecha apilada estilo Bento */
+/* Columna derecha apilada estilo comanda/ticket (Imagen 1) */
 .bento-side-list {
     display: flex;
     flex-direction: column;
@@ -147,15 +151,17 @@
 }
 
 .bento-mini-item {
-    background-color: var(--ink-black, #181A1F);
-    color: var(--bg-washi, #F7F3E8);
-    border: 2px solid var(--ink-black, #181A1F);
-    border-radius: 18px;
+    background-color: #F4EFE4;
+    color: #232323;
+    border: 2px solid #232323;
+    border-left: 8px solid #C2362C;
+    border-radius: 16px;
     padding: 1rem 1.25rem;
     display: flex;
     align-items: center;
     justify-content: space-between;
     text-decoration: none;
+    box-shadow: 3px 3px 0px #232323;
     transition: all 0.2s ease;
 }
 
@@ -168,14 +174,15 @@
 .bento-mini-item small {
     display: block;
     font-size: 0.75rem;
-    color: var(--bg-sky, #97B8E8);
+    color: #5E5A54;
 }
 
 .bento-mini-item .arrow-circle {
     width: 32px;
     height: 32px;
     border-radius: 50%;
-    background-color: rgba(247, 243, 232, 0.12);
+    background-color: #232323;
+    color: #FAF7F0;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -183,36 +190,41 @@
 }
 
 .bento-mini-item:hover {
-    background-color: var(--ink-red, #D6281C);
-    border-color: var(--ink-black, #181A1F);
+    background-color: #C2362C;
+    color: #FAF7F0;
     transform: translateX(4px);
 }
 
 .bento-mini-item:hover small {
-    color: var(--bg-washi, #F7F3E8);
+    color: #FAF7F0;
 }
 
 /* ==========================================================================
-   ENCABEZADO DE SECCIÓN Y TARJETAS ESTADÍSTICAS
+   ENCABEZADO DE SECCIÓN Y TARJETAS ESTADÍSTICAS (Estilo Marcos Imagen 1)
    ========================================================================== */
 .section-heading {
     display: flex;
     align-items: center;
     justify-content: space-between;
     margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1.5px dashed rgba(35, 35, 35, 0.35);
 }
 
 .section-heading h3 {
-    font-family: 'Syne', sans-serif;
+    font-family: 'Cinzel', serif;
     font-size: 1.05rem;
     margin: 0;
-    color: var(--ink-black, #181A1F);
+    color: #232323;
 }
 
 .section-tag {
-    font-size: 0.75rem;
+    font-size: 0.72rem;
     font-weight: 700;
-    color: var(--ink-red, #D6281C);
+    background-color: #232323;
+    color: #FAF7F0;
+    padding: 3px 10px;
+    border-radius: 999px;
     text-transform: uppercase;
     letter-spacing: 0.08em;
 }
@@ -225,59 +237,59 @@
 }
 
 .card {
-    background-color: #FFFFFF;
-    border: 2px solid var(--ink-black, #181A1F);
-    border-radius: 22px;
+    background-color: #F4EFE4;
+    border: 2px solid #232323;
+    border-radius: 18px;
     overflow: hidden;
-    box-shadow: 4px 4px 0px var(--ink-black, #181A1F);
+    box-shadow: 4px 4px 0px #232323;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .card:hover {
     transform: translate(-2px, -2px);
-    box-shadow: 6px 6px 0px var(--ink-black, #181A1F);
+    box-shadow: 6px 6px 0px #232323;
 }
 
 .card-accent-red {
-    background-color: var(--ink-red, #D6281C);
-    color: var(--bg-washi, #F7F3E8);
+    background-color: #C2362C;
+    color: #FAF7F0;
 }
 
 .card-accent-sky {
-    background-color: var(--bg-sky, #97B8E8);
+    background-color: #E8E0CF;
 }
 
 .card-accent-dark {
-    background-color: var(--ink-black, #181A1F);
-    color: var(--bg-washi, #F7F3E8);
+    background-color: #232323;
+    color: #FAF7F0;
 }
 
 .card-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 14px 18px;
-    border-bottom: 1.5px solid rgba(24, 26, 31, 0.15);
+    padding: 13px 18px;
+    border-bottom: 1.5px dashed rgba(35, 35, 35, 0.25);
 }
 
 .card-accent-red .card-header,
 .card-accent-dark .card-header {
-    border-bottom-color: rgba(247, 243, 232, 0.18);
+    border-bottom-color: rgba(250, 247, 240, 0.25);
 }
 
 .card-title {
     font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 0.85rem;
+    font-size: 0.82rem;
     font-weight: 700;
     margin: 0;
     text-transform: uppercase;
 }
 
 .card-stamp {
-    font-family: 'Syne', sans-serif;
+    font-family: 'Cinzel', serif;
     font-size: 0.78rem;
     font-weight: 800;
-    opacity: 0.65;
+    opacity: 0.75;
 }
 
 .card-body {
@@ -285,16 +297,17 @@
 }
 
 .stat-number {
-    font-family: 'Syne', sans-serif;
-    font-size: 2.9rem;
+    font-family: 'Cinzel', serif;
+    font-size: 2.85rem;
     font-weight: 800;
     line-height: 1;
     margin: 0 0 6px;
     color: inherit;
 }
 
-.card-accent-washi .stat-number {
-    color: var(--ink-red, #D6281C);
+.card-accent-washi .stat-number,
+.card-accent-sky .stat-number {
+    color: #C2362C;
 }
 
 .stat-label {
@@ -306,11 +319,11 @@
    TOPBAR Y USUARIO
    ========================================================================== */
 .page-title {
-    font-family: 'Syne', sans-serif;
+    font-family: 'Cinzel', serif;
     font-size: 1.25rem;
     font-weight: 800;
     margin: 0;
-    color: var(--ink-black, #181A1F);
+    color: #232323;
 }
 
 .page-subtitle {
@@ -330,9 +343,6 @@
     font-size: 0.88rem;
 }
 
-/* ==========================================================================
-   RESPONSIVE
-   ========================================================================== */
 @media (max-width: 1100px) {
     .bento-top-section {
         grid-template-columns: 1fr;
