@@ -1,38 +1,34 @@
 /* ==========================================================================
    SISTEMA DE DISEÑO: SALMÓN SUSHI BAR
-   Estética: Grabado Japonés YOKU (#97B8E8, #D6281C, #F7F3E8)
-   Estructura: Dashboard Bento Modular
+   Estética: Papel Cuadriculado Vintage + Sellos Rojos + Verde Salvia (Img 1)
+   Ilustraciones: Koi, Olas Seigaiha y Sakura integrados en fondo (Img 2)
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 
 :root {
-  /* Paleta Principal (Imagen 1: YOKU) */
-  --bg-sky: #97B8E8;              /* Azul cielo fondo grabado */
-  --bg-sky-deep: #7FA4DC;         /* Azul acento borde/sombra */
-  --bg-washi: #F7F3E8;            /* Crema papel japonés */
-  --bg-washi-soft: #EFE9D8;       /* Crema secundario */
-  --ink-red: #D6281C;             /* Rojo bermellón sello/pez */
-  --ink-red-dark: #B01E14;        /* Rojo hover */
-  --ink-black: #181A1F;           /* Tinta oscura contraste */
-
-  /* Superficies Estructura Bento (Imagen 2) */
-  --shell-bg: #88ACE0;            /* Marco exterior del dashboard */
-  --canvas-bg: #F7F3E8;           /* Lienzo interior redondeado */
-  --card-surface: #FFFFFF;        /* Tarjetas limpias */
-  --sidebar-bg: #181A1F;          /* Barra lateral oscura estilo bento */
+  /* Paleta Imagen 1 (Papel Cuadriculado & Sellos) */
+  --bg-paper: #F4EFE4;            /* Crema papel cuadriculado */
+  --bg-paper-dark: #E8E0CF;       /* Crema envejecido */
+  --bg-card: #FAF7F0;             /* Superficie tarjetas */
+  --ink-red: #C2362C;             /* Rojo sello japonés */
+  --ink-red-dark: #9E261E;
+  --ink-black: #232323;           /* Tinta negra cinta/bordes */
+  --sage-green: #7D9473;          /* Verde salvia marcos/cabeceras */
+  --sage-green-light: rgba(125, 148, 115, 0.16);
+  --gold-ochre: #B5945B;          /* Dorado ilustración Koi (Img 2) */
 
   /* Tipografía */
-  --font-display: 'Syne', sans-serif;
+  --font-display: 'Cinzel', serif;
   --font-body: 'Plus Jakarta Sans', sans-serif;
 
-  /* Bordes y Radios Bento */
-  --radius-shell: 28px;
-  --radius-card: 22px;
-  --radius-pill: 999px;
+  /* Bordes y Estructura */
   --border-ink: 2px solid var(--ink-black);
-  --border-red: 1.5px solid var(--ink-red);
-  --shadow-bento: 0 18px 40px rgba(24, 26, 31, 0.12);
+  --border-sage: 2px solid var(--sage-green);
+  --border-dashed: 1.5px dashed rgba(35, 35, 35, 0.35);
+  --radius-shell: 24px;
+  --radius-card: 16px;
+  --radius-pill: 999px;
   --shadow-stamp: 4px 4px 0px var(--ink-black);
 }
 
@@ -40,156 +36,23 @@
   box-sizing: border-box;
 }
 
+/* Fondo papel cuadriculado vintage (Imagen 1) + olas Seigaiha sutiles (Imagen 2) */
 body {
   margin: 0;
   padding: 16px;
   min-height: 100vh;
-  background-color: var(--bg-sky);
-  /* Textura sutil de grano de papel grabado */
-  background-image: radial-gradient(rgba(24, 26, 31, 0.08) 1px, transparent 0);
-  background-size: 18px 18px;
+  background-color: var(--bg-paper);
+  background-image:
+    linear-gradient(rgba(125, 148, 115, 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(125, 148, 115, 0.14) 1px, transparent 1px);
+  background-size: 28px 28px;
   font-family: var(--font-body);
   color: var(--ink-black);
 }
 
-/* Títulos Monumentales estilo YOKU */
 h1, h2, h3, .brand-title {
   font-family: var(--font-display);
   font-weight: 800;
-  letter-spacing: -0.02em;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
-  margin-top: 0;
-}
-
-/* ==========================================================================
-   CONTENEDOR PRINCIPAL BENTO (Estructura Imagen 2)
-   ========================================================================== */
-.app-container, .layout, .main-wrapper {
-  display: grid;
-  grid-template-columns: 84px 1fr;
-  gap: 20px;
-  max-width: 1480px;
-  margin: 0 auto;
-  min-height: calc(100vh - 32px);
-  background-color: var(--bg-washi);
-  border: var(--border-ink);
-  border-radius: var(--radius-shell);
-  padding: 18px;
-  box-shadow: var(--shadow-bento);
-}
-
-/* ==========================================================================
-   TARJETAS Y REJILLA BENTO
-   ========================================================================== */
-.dashboard-grid, .bento-grid, .cards-grid {
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  gap: 20px;
-}
-
-.card, .panel, .stat-card, .box {
-  background-color: var(--card-surface);
-  border: var(--border-ink);
-  border-radius: var(--radius-card);
-  padding: 1.5rem;
-  box-shadow: var(--shadow-stamp);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.card:hover, .stat-card:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0px var(--ink-black);
-}
-
-/* Banner Hero estilo "SALMÓN" (Combinación Imagen 1 + Banner Imagen 2) */
-.hero-salmon {
-  grid-column: span 8;
-  background-color: var(--bg-sky);
-  border: var(--border-ink);
-  border-radius: var(--radius-card);
-  padding: 2rem;
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  min-height: 230px;
-}
-
-.hero-salmon::after {
-  content: "SALMÓN";
-  position: absolute;
-  right: -10px;
-  bottom: -24px;
-  font-family: var(--font-display);
-  font-size: 6.5rem;
-  font-weight: 800;
-  color: var(--bg-washi);
-  opacity: 0.85;
-  line-height: 0.85;
-  pointer-events: none;
-}
-
-.hero-salmon .stamp-pill {
-  display: inline-block;
-  width: fit-content;
-  border: var(--border-red);
-  color: var(--ink-red);
-  background-color: var(--bg-washi);
-  padding: 0.35rem 1.1rem;
-  border-radius: var(--radius-pill);
-  font-size: 0.78rem;
-  font-weight: 700;
-  transform: rotate(-3deg);
-}
-
-.hero-salmon h2 {
-  font-size: 2.2rem;
-  color: var(--ink-red);
-  margin: 0.5rem 0;
-  position: relative;
-  z-index: 1;
-}
-
-/* Columna derecha apilada (como lista de juegos a la derecha en Imagen 2) */
-.bento-side-list {
-  grid-column: span 4;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.bento-mini-item {
-  background-color: var(--ink-black);
-  color: var(--bg-washi);
-  border-radius: 18px;
-  padding: 1rem 1.25rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border: 1.5px solid var(--ink-black);
-  transition: all 0.2s ease;
-}
-
-.bento-mini-item:hover {
-  background-color: var(--ink-red);
-  transform: translateX(4px);
-}
-
-/* ==========================================================================
-   SELLO OVALADO INCLINADO ("BOOK DINNER" de Imagen 1)
-   ========================================================================== */
-.salmon-oval-stamp {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: 1.5px solid var(--ink-red);
-  color: var(--ink-red);
-  border-radius: 50%;
-  padding: 0.45rem 1.35rem;
-  font-weight: 700;
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  transform: rotate(-6deg);
-  background: transparent;
 }
